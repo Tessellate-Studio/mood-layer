@@ -147,6 +147,14 @@ The trust boundary, reviewed before code ([the BACKLOG P0 entry](https://github.
 | 2026-08-03 | `postcss` high (`<=8.5.17`, GHSA-r28c-9q8g-f849) | **fixed** | → 8.5.25. Supersedes the 2026-07-28 "deferred" row above; closes issue #48 |
 | 2026-08-03 | `uuid` moderate (GHSA-w5hq-g745-h8pq) | accepted | Unchanged from 2026-07-28 — build-time only, via `xcode` ← `@expo/config-plugins` and `@expo/ngrok` (dev) |
 
+## Security sweep — 2026-11-30
+
+**No fix PR.** Distinct vulnerable packages: 5 → 4 — `deepmerge` no longer appears. Remaining: `zod` (high, build-time via `@expo/cli`; nested 3.25.76, fix is the 4.x major), `uuid`, `glob`, `minimatch` (Expo / jest toolchain majors) — unchanged from 2026-11-16. Targeted `npm update` moved `glob` 13.0.7 and `minimatch` 10.2.6 but both stay inside the advisory ranges, so nothing was taken. No runtime-reachable finding; local-only data posture unaffected.
+
+### Daily-task activity since 2026-11-16
+
+Dismissed `tolerable_risk`: `minimatch` (2026-11-17). Open Dependabot alerts: 0.
+
 ## Security sweep — 2026-11-16
 
 **Lockfile fix:** `node-forge` 1.4.1→1.4.3 (moderate, build-time: `@expo/cli` chain). Targeted `npm update node-forge --package-lock-only --no-save`; manifest untouched. Verified: `npm ci` ok, `tsc --noEmit` clean, jest 47/51 suites on a loaded first run, the 4 reds (`quiltRender`, `tabIcon`, `fieldGuideScreen`, `screenSmoke`, timeouts) pass 45/45 on rerun — the known cold-run flake, not the bump.
