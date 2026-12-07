@@ -147,6 +147,16 @@ The trust boundary, reviewed before code ([the BACKLOG P0 entry](https://github.
 | 2026-08-03 | `postcss` high (`<=8.5.17`, GHSA-r28c-9q8g-f849) | **fixed** | → 8.5.25. Supersedes the 2026-07-28 "deferred" row above; closes issue #48 |
 | 2026-08-03 | `uuid` moderate (GHSA-w5hq-g745-h8pq) | accepted | Unchanged from 2026-07-28 — build-time only, via `xcode` ← `@expo/config-plugins` and `@expo/ngrok` (dev) |
 
+## Security sweep — 2026-12-07
+
+**Lockfile fix (build-time):** `cross-spawn` 7.0.6→7.1.2 (GHSA-ghv9-86vm-4v8m critical, plus two highs: `@expo/spawn-async`, `@react-native/debugger-shell`), `ws` 7.5.11→7.5.14 and 8.21.x→8.23.1 (GHSA-37g9-w4hg-h9qr high: Metro, dev-middleware, `@expo/cli`, jsdom), `terser` 5.48.0→5.51.4 (moderate: Metro minifier), `node-forge` 1.4.3→1.4.4 (low: `@expo/cli`). `glob` 13.0.7 and `minimatch` 10.2.6 came along inside their ranges. Targeted `npm update <pkg> --package-lock-only --no-save`; manifest untouched. Verified: `npm ci`, `tsc --noEmit`, jest. Results are in the PR body.
+
+Distinct vulnerable packages: 8 on `origin/master` (4 on 2026-11-30, plus `cross-spawn`, `ws`, `terser` and `node-forge` from the December advisory wave) → 4 after the fix: `zod`, `uuid`, `glob`, `minimatch`, unchanged from 2026-11-30. No runtime-reachable finding. The local-only data posture is unaffected.
+
+### Daily-task activity since 2026-11-30
+
+Dismissed `tolerable_risk`: `cross-spawn` #65 (2026-12-01), `glob` #63, #64 (12-01). Open Dependabot alerts: 0.
+
 ## Security sweep — 2026-11-30
 
 **No fix PR.** Distinct vulnerable packages: 5 → 4 — `deepmerge` no longer appears. Remaining: `zod` (high, build-time via `@expo/cli`; nested 3.25.76, fix is the 4.x major), `uuid`, `glob`, `minimatch` (Expo / jest toolchain majors) — unchanged from 2026-11-16. Targeted `npm update` moved `glob` 13.0.7 and `minimatch` 10.2.6 but both stay inside the advisory ranges, so nothing was taken. No runtime-reachable finding; local-only data posture unaffected.
